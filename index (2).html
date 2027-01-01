@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Studio Foto</title>
+    <!-- bootstrap, icon, sama font -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- halaman login -->
+    <div id="login">
+        <form class="kartu-login" onsubmit="masuk(event)">
+            <div class="ikon mx-auto"><i class="bi bi-camera"></i></div>
+            <h4 class="fw-bold">Ruang Foto</h4>
+            <p class="abu">Halo Admin, masuk dulu ya</p>
+            <input type="email" id="lEmail" class="form-control mb-3" placeholder="Email" required>
+            <input type="password" id="lPassword" class="form-control mb-3" placeholder="Password" required>
+            <p id="pesan" class="text-danger"></p>
+            <button class="btn btn-login w-100">Masuk</button>
+        </form>
+    </div>
+
+    <!-- menu samping -->
+    <aside id="samping">
+        <div class="logo"><i class="bi bi-camera fs-4"></i>
+            <div><b>Ruang Foto</b><br><small>Panel admin studio</small></div>
+        </div>
+        <div id="daftarMenu"></div> <!-- diisi dari js -->
+        <div class="admin"><b>Admin Studio</b><br><small>Administrator</small><br>
+            <button class="btn btn-sm btn-outline-light mt-2" onclick="keluar()">Keluar</button></div>
+    </aside>
+
+    <div class="isi">
+        <header>
+            <div>
+                <!-- tombol ini cuma muncul di hp -->
+                <button class="btn d-lg-none" onclick="bukaSidebar()"><i class="bi bi-list"></i></button>
+                Panel Admin &rsaquo; <b id="jejak"></b>
+            </div>
+            <div>
+                <span id="tanggal" class="me-3"></span>
+                <button class="btn" onclick="notifikasi()"><i class="bi bi-bell"></i></button>
+            </div>
+        </header>
+
+        <main class="p-4">
+            <h2 id="judul" class="fw-bold"></h2>
+            <p id="ket" class="abu"></p>
+            <div id="konten"></div> <!-- isi halaman pakai DOM -->
+        </main>
+    </div>
+
+    <!-- popup detail -->
+    <div class="modal fade" id="popup" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="popupJudul"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="popupIsi"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

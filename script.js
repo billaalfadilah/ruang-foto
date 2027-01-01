@@ -496,4 +496,28 @@ async function mulaiAplikasi() {
     setInterval(jalanTimer, 1000);
 }
 
-mulaiAplikasi();
+// ====== LOGIN ======
+function bukaDashboard() {
+    ambil("login").classList.add("d-none"); // sembunyikan form login
+    mulaiAplikasi();
+}
+
+async function masuk(e) {
+    e.preventDefault(); // biar halaman tidak reload
+    var hasil = await db.auth.signInWithPassword({ email: nilai("lEmail"), password: ambil("lPassword").value });
+    if (hasil.error) {
+        ambil("pesan").innerHTML = "Email atau password salah";
+        return;
+    }
+    bukaDashboard();
+}
+
+async function keluar() {
+    await db.auth.signOut();
+    location.reload();
+}
+
+// kalau sebelumnya sudah login, langsung buka dashboard
+db.auth.getSession().then(function (hasil) {
+    if (hasil.data.session) bukaDashboard();
+});
