@@ -1,7 +1,3 @@
--- ============================================
--- DATABASE RUANG FOTO (versi lengkap)
--- PERHATIAN: tabel lama dengan nama yang sama akan DIHAPUS
--- ============================================
 drop table if exists aktivitas, penyerahan, cetak_foto, sesi_foto, akses_email,
     pembayaran, booking, pelanggan, paket, ruangan, pengaturan cascade;
 
