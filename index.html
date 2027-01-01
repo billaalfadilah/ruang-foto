@@ -14,13 +14,27 @@
 
 <body>
 
+    <!-- halaman login -->
+    <div id="login">
+        <form class="kartu-login" onsubmit="masuk(event)">
+            <div class="ikon mx-auto"><i class="bi bi-camera"></i></div>
+            <h4 class="fw-bold">Ruang Foto</h4>
+            <p class="abu">Halo Admin, masuk dulu ya</p>
+            <input type="email" id="lEmail" class="form-control mb-3" placeholder="Email" required>
+            <input type="password" id="lPassword" class="form-control mb-3" placeholder="Password" required>
+            <p id="pesan" class="text-danger"></p>
+            <button class="btn btn-login w-100">Masuk</button>
+        </form>
+    </div>
+
     <!-- menu samping -->
     <aside id="samping">
         <div class="logo"><i class="bi bi-camera fs-4"></i>
             <div><b>Ruang Foto</b><br><small>Panel admin studio</small></div>
         </div>
         <div id="daftarMenu"></div> <!-- diisi dari js -->
-        <div class="admin"><b>Admin Studio</b><br><small>Administrator</small></div>
+        <div class="admin"><b>Admin Studio</b><br><small>Administrator</small><br>
+            <button class="btn btn-sm btn-outline-light mt-2" onclick="keluar()">Keluar</button></div>
     </aside>
 
     <div class="isi">

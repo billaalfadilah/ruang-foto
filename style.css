@@ -156,3 +156,28 @@ table td {
         margin-left: 0;
     }
 }
+
+/* halaman login */
+#login {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: #243447;
+    display: grid;
+    place-items: center;
+}
+
+.kartu-login {
+    background: white;
+    width: 90%;
+    max-width: 340px;
+    padding: 28px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.btn-login,
+.btn-login:hover {
+    background: #405773;
+    color: white;
+}
