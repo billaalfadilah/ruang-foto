@@ -8,7 +8,8 @@ var icon = ["grid", "clipboard", "clock", "door-closed", "people", "wallet2", "q
 // ====== DATABASE (Supabase) ======
 var URL_DB = "https://kwdqzroxsawprilaixkt.supabase.co";
 var KUNCI_DB = "sb_publishable_LYzTy0q2XmCuWxAXBVWPHg_YF-n5HTa"; // tempel publishable key di sini
-var db = supabase.createClient(URL_DB, KUNCI_DB);
+// login tidak diingat, jadi tiap buka web harus masuk lagi
+var db = supabase.createClient(URL_DB, KUNCI_DB, { auth: { persistSession: false } });
 
 // isi tabel disimpan sementara di sini setelah diambil dari database
 var booking = [], pelanggan = [], paket = [], ruangan = [], aktivitas = [], studio = {};
